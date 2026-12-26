@@ -253,3 +253,4 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px}.sig{gap:20px}.sig .
 /* drawn mark: small and quiet, draws once, then rests */
 .end{justify-content:flex-end}
 .brand,.sig .brand,.brand span,.sig .brand span{font-size:22px}.brand,.sig .brand{gap:9px}.brand img,.logo img,.sig .brand img{height:30px}
+.sea{position:absolute;top:0;left:0;pointer-events:none}
