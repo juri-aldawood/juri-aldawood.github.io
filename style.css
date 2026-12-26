@@ -255,8 +255,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 24px}.sig{gap:20px}.sig .
 .brand,.sig .brand,.brand span,.sig .brand span{font-size:22px}.brand,.sig .brand{gap:9px}.brand img,.logo img,.sig .brand img{height:30px}
 .sea{position:absolute;inset:0;z-index:0;isolation:isolate;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s}.sea.on{opacity:1}
 .sea img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:0 100%;opacity:0;will-change:opacity}
-.sea .e{z-index:0;animation:seaE 30s linear infinite}.sea .o{z-index:1;animation:seaO 30s linear infinite}
-@keyframes seaE{0%,10.2%{opacity:1}10.21%,99.79%{opacity:0}99.8%,100%{opacity:1}}
-@keyframes seaO{0%{opacity:0}5%{opacity:1}10%,100%{opacity:0}}
+.sea .e{z-index:0;animation:seaE 42s linear infinite}.sea .o{z-index:1;animation:seaO 42s linear infinite}
+@keyframes seaE{0%,7.3%{opacity:1}7.31%,99.8%{opacity:0}99.81%,100%{opacity:1}}
+@keyframes seaO{0%{opacity:0}3.5714%{opacity:1}7.1428%,100%{opacity:0}}
 .wd{display:inline-block;will-change:transform;transition:transform 1.1s cubic-bezier(.2,.8,.25,1);animation:wd 1.9s ease-in-out 1 backwards}
-@keyframes wd{0%,100%{translate:0 0;rotate:0deg}28%{translate:-7px 9px;rotate:-1.6deg}58%{translate:5px -5px;rotate:1deg}80%{translate:-2px 2px;rotate:-.3deg}}
+@keyframes wd{0%,100%{translate:0 0}30%{translate:-3px 5px}62%{translate:2px -3px}}
