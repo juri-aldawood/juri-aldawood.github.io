@@ -1,3 +1,4 @@
+window.addEventListener('error',function(e){window.__err=e.message+' '+e.lineno});
 (function(){
 var d=document,root=d.documentElement,js=root.classList.contains('js');
 function $(s,c){return (c||d).querySelector(s)}function $$(s,c){return [].slice.call((c||d).querySelectorAll(s))}
@@ -98,7 +99,8 @@ function start(){logo=gl.createTexture();redo=size;size();root.classList.add('we
  new IntersectionObserver(function(l){vis=l[0].isIntersecting;if(vis&&!id)id=requestAnimationFrame(step)}).observe(hero);
  setTimeout(function(){var n=0;(function f(){if(n>=26)return;var a=n++/26;push(-.02+1.04*a,.9+.03*Math.sin(a*7),-.3,.1*Math.cos(a*7));wake();requestAnimationFrame(f)})()},1100);id=requestAnimationFrame(step);d.addEventListener('visibilitychange',function(){if(!d.hidden&&vis&&!id)id=requestAnimationFrame(step)})}
 c.addEventListener('webglcontextlost',function(){if(!dead)soft()});
-d.fonts.ready.then(function(){return d.fonts.load(getComputedStyle(h1).font,h1.textContent)}).then(start).catch(soft)}catch(e){soft()}
+var began=false;function open1(){if(began||dead)return;began=true;try{start();var o=new Uint8Array(4);gl.bindFramebuffer(gl.FRAMEBUFFER,null);draw();gl.readPixels(c.width>>1,c.height>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,o);if(gl.isContextLost()||o[0]+o[1]+o[2]===0)soft()}catch(e){soft()}}
+setTimeout(open1,2500);d.fonts.load(getComputedStyle(h1).font,h1.textContent).then(open1,open1)}catch(e){soft()}
 
 /* same water without WebGL, for browsers that switch it off (Safari Lockdown Mode, old phones) */
 function soft(){if(dead)return;dead=true;
@@ -150,10 +152,11 @@ function begin(){redo=size;size();root.classList.add('wet');
  var w=0,pw=innerWidth,ph=0;if(window.ResizeObserver)new ResizeObserver(function(){cancelAnimationFrame(w);w=requestAnimationFrame(function(){var r=hero.getBoundingClientRect();if(Math.abs(r.width*q-W)>1||Math.abs(r.height*q-H)>1)size()})}).observe(hero);
  new IntersectionObserver(function(l){vis=l[0].isIntersecting;go()}).observe(hero);d.addEventListener('visibilitychange',go);
  setTimeout(function(){var n=0;(function f(){if(n>=26)return;var a=n++/26;push(-.02+1.04*a,.1-.03*Math.sin(a*7),-.3,-.1*Math.cos(a*7));last=performance.now()/1000;go();requestAnimationFrame(f)})()},1100);go()}
-var done=0;function once(){if(!done++)begin()}setTimeout(once,2500);
+var done=0;function once(){if(!done++)begin()}setTimeout(once,1200);
 try{d.fonts.load(getComputedStyle(h1).font,h1.textContent).then(once,once)}catch(e){once()}}
 })();
 
+if(location.hash==='#check')setTimeout(function(){var e=d.createElement('pre'),g=null;try{g=d.createElement('canvas').getContext('webgl2')}catch(x){}e.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#fff;color:#000;padding:10px;font:14px monospace;direction:ltr';var q=$('.sea');e.textContent='v3 class='+root.className+' reduce='+matchMedia('(prefers-reduced-motion:reduce)').matches+' webgl='+!!g+' sea='+(q?q.width+'x'+q.height:0)+' water='+($('#water')?$('#water').width:0)+' err='+(window.__err||'');d.body.appendChild(e)},5000);
 $$('[data-y]').forEach(function(e){e.textContent=Math.max(2026,new Date().getFullYear())});
 lang(root.lang==='en'?'en':'ar');frame();
 })();
